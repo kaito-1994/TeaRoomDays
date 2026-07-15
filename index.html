@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茶室日和 | 盛岡市の公民館で体験会をひらく・体験するマッチングサイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2c3e2d;
+    --deep-green:#25423a;
+    --deep-green-2:#1a2f2a;
+    --gold:#b8860b;
+    --vermillion:#c0483e;
+    --cream:#f7f2e7;
+    --cream-2:#efe6d3;
+    --paper:#fffdf8;
+    --line:#d9cdb0;
+    --text:#332b22;
+    --text-soft:#6b6152;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Serif JP", serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.8;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(184,134,11,0.06) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,242,231,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1160px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:"Zen Maru Gothic", serif;
+    font-size:1.5rem;font-weight:700;color:var(--deep-green);
+    letter-spacing:.05em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo span.mark{
+    display:inline-block;width:30px;height:30px;border-radius:50%;
+    background:var(--vermillion);position:relative;flex-shrink:0;
+  }
+  .logo span.mark::after{
+    content:"茶";color:#fff;font-size:16px;position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);font-family:"Zen Maru Gothic",serif;
+  }
+  nav ul{list-style:none;display:flex;gap:26px;}
+  nav a{
+    font-size:.93rem;color:var(--text);position:relative;padding:4px 0;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--vermillion);}
+  .nav-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--deep-green);cursor:pointer;}
+
+  /* Hero */
+  .hero{
+    max-width:1160px;margin:0 auto;padding:64px 24px 56px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+  }
+  .hero-eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.1em;color:var(--vermillion);
+    border:1px solid var(--vermillion);padding:4px 12px;border-radius:20px;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:"Zen Maru Gothic",serif;
+    font-size:2.15rem;line-height:1.55;color:var(--deep-green-2);margin-bottom:20px;
+  }
+  .hero h1 em{color:var(--vermillion);font-style:normal;}
+  .hero p.lead{color:var(--text-soft);font-size:1rem;margin-bottom:28px;max-width:48ch;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:13px 26px;border-radius:6px;font-size:.93rem;
+    font-family:"Zen Maru Gothic",serif;font-weight:500;cursor:pointer;border:none;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--deep-green);color:#fdf9ef;box-shadow:0 4px 14px rgba(37,66,58,.25);}
+  .btn-outline{background:transparent;color:var(--deep-green);border:1.5px solid var(--deep-green);}
+  .btn-vermillion{background:var(--vermillion);color:#fff;box-shadow:0 4px 14px rgba(192,72,62,.25);}
+
+  .hero-visual{
+    position:relative;height:320px;border-radius:16px;overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(37,66,58,.15), rgba(37,66,58,.6)),
+      repeating-linear-gradient(135deg, #2f4d43 0 40px, #25423a 40px 80px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-visual .circle{
+    width:190px;height:190px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Zen Maru Gothic",serif;color:#fdf9ef;font-size:1.05rem;text-align:center;
+    background:rgba(0,0,0,.08);padding:10px;
+  }
+  .hero-loc{
+    margin-top:16px;font-size:.82rem;color:var(--text-soft);display:flex;align-items:center;gap:6px;
+  }
+
+  section{padding:64px 24px;}
+  .section-inner{max-width:1160px;margin:0 auto;}
+  .section-head{text-align:center;margin-bottom:42px;}
+  .section-head .tag{
+    font-size:.78rem;color:var(--vermillion);letter-spacing:.2em;display:block;margin-bottom:10px;
+  }
+  .section-head h2{
+    font-family:"Zen Maru Gothic",serif;font-size:1.8rem;color:var(--deep-green-2);
+  }
+  .section-head p{color:var(--text-soft);margin-top:12px;}
+
+  /* services (two audiences) */
+  .services-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start;}
+  .audience-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px;
+  }
+  .audience-card h3{
+    font-family:"Zen Maru Gothic",serif;color:var(--deep-green-2);font-size:1.15rem;margin-bottom:6px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .audience-card .sub{color:var(--text-soft);font-size:.85rem;margin-bottom:22px;}
+  .service-item{display:flex;gap:16px;padding:16px 0;border-top:1px dashed var(--line);}
+  .service-item:first-of-type{border-top:none;}
+  .service-num{
+    width:32px;height:32px;border-radius:50%;background:var(--deep-green);color:#fff;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:.85rem;font-family:"Zen Maru Gothic",serif;
+  }
+  .service-item h4{font-size:.98rem;color:var(--deep-green-2);font-family:"Zen Maru Gothic",serif;margin-bottom:4px;}
+  .service-item p{font-size:.86rem;color:var(--text-soft);}
+  .audience-card.learner .service-num{background:var(--vermillion);}
+  .audience-card.host{border-top:3px solid var(--deep-green);}
+  .audience-card.learner{border-top:3px solid var(--vermillion);}
+
+  /* how it works */
+  .how-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:34px;}
+  .how-tab{
+    padding:9px 20px;border-radius:20px;border:1px solid var(--line);background:var(--paper);
+    font-size:.86rem;cursor:pointer;color:var(--text);
+  }
+  .how-tab.active{background:var(--deep-green);color:#fff;border-color:var(--deep-green);}
+  .how-grid{display:none;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .how-grid.active{display:grid;}
+  .how-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:28px 22px;text-align:center;
+  }
+  .how-card .num{
+    width:36px;height:36px;border-radius:50%;background:var(--deep-green);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+    font-family:"Zen Maru Gothic",serif;
+  }
+  .how-card h3{font-family:"Zen Maru Gothic",serif;color:var(--deep-green-2);margin-bottom:10px;font-size:1.05rem;}
+  .how-card p{color:var(--text-soft);font-size:.9rem;}
+
+  /* why a tea room */
+  .reason-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .reason-grid .how-card{text-align:left;}
+  .reason-grid .how-card .num{margin:0 0 14px;}
+
+  /* directory / search */
+  .directory{background:var(--cream-2);}
+  .filter-bar{
+    display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:32px;
+  }
+  .filter-bar input[type="text"]{
+    padding:11px 16px;border:1px solid var(--line);border-radius:6px;font-family:inherit;
+    min-width:240px;background:var(--paper);
+  }
+  .chip{
+    padding:7px 16px;border-radius:20px;border:1px solid var(--line);background:var(--paper);
+    font-size:.84rem;cursor:pointer;transition:all .15s;color:var(--text);
+  }
+  .chip.active, .chip:hover{background:var(--deep-green);color:#fff;border-color:var(--deep-green);}
+
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .room-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .room-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(37,66,58,.12);}
+  .room-card .thumb{
+    height:120px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:#fff;
+  }
+  .room-card .body{padding:20px;}
+  .room-card h3{font-family:"Zen Maru Gothic",serif;color:var(--deep-green-2);font-size:1.02rem;margin-bottom:6px;}
+  .room-card .loc{font-size:.8rem;color:var(--text-soft);margin-bottom:10px;}
+  .room-card .desc{font-size:.86rem;color:var(--text-soft);margin-bottom:14px;min-height:60px;}
+  .tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .tag-pill{
+    font-size:.7rem;background:var(--cream-2);color:var(--deep-green);padding:3px 10px;border-radius:12px;
+    border:1px solid var(--line);
+  }
+  .room-card .foot{display:flex;justify-content:space-between;align-items:center;}
+  .room-card .foot .cap{font-size:.76rem;color:var(--text-soft);}
+  .small-link{font-size:.84rem;color:var(--vermillion);font-weight:500;}
+  .empty-msg{text-align:center;color:var(--text-soft);padding:40px 0;display:none;}
+
+  /* matching demo */
+  .match-panel{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  }
+  .match-form h3{font-family:"Zen Maru Gothic",serif;color:var(--deep-green-2);margin-bottom:6px;}
+  .match-form p.hint{color:var(--text-soft);font-size:.86rem;margin-bottom:20px;}
+  .interest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:24px;}
+  .interest-item{
+    display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);
+    border-radius:8px;font-size:.86rem;cursor:pointer;background:var(--cream-2);
+  }
+  .interest-item input{accent-color:var(--deep-green);}
+  .match-results{border-left:1px solid var(--line);padding-left:40px;}
+  .match-results h3{font-family:"Zen Maru Gothic",serif;color:var(--deep-green-2);margin-bottom:16px;}
+  .match-result-item{
+    display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line);
+  }
+  .match-result-item:last-child{border-bottom:none;}
+  .match-avatar{
+    width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:1.2rem;
+  }
+  .match-info h4{font-size:.94rem;color:var(--deep-green-2);font-family:"Zen Maru Gothic",serif;}
+  .match-info .score{font-size:.76rem;color:var(--vermillion);}
+  .placeholder-msg{color:var(--text-soft);font-size:.88rem;}
+
+  /* register */
+  .register-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+  }
+  .register-copy h2{font-family:"Zen Maru Gothic",serif;color:var(--deep-green-2);font-size:1.7rem;margin-bottom:16px;}
+  .register-copy p{color:var(--text-soft);margin-bottom:14px;}
+  .register-copy ul{margin:20px 0 0 20px;color:var(--text-soft);font-size:.9rem;}
+  .register-copy li{margin-bottom:8px;}
+  .form-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px;
+  }
+  .form-row{margin-bottom:18px;}
+  .form-row label{display:block;font-size:.85rem;color:var(--text);margin-bottom:6px;}
+  .form-row input, .form-row select, .form-row textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;
+    font-family:inherit;background:var(--cream);font-size:.9rem;
+  }
+  .form-row textarea{resize:vertical;min-height:80px;}
+  .support-checks{display:flex;flex-direction:column;gap:8px;}
+  .support-checks label{
+    display:flex;align-items:flex-start;gap:8px;font-size:.86rem;color:var(--text);
+    background:var(--cream-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;
+  }
+  .support-checks input{margin-top:3px;accent-color:var(--deep-green);}
+  .support-checks .s-desc{display:block;font-size:.76rem;color:var(--text-soft);margin-top:2px;}
+  .form-note{font-size:.76rem;color:var(--text-soft);margin-top:16px;text-align:center;}
+  .toast{
+    display:none;background:#e9f3ea;border:1px solid #9cc7a3;color:#2c5a33;padding:12px 16px;
+    border-radius:8px;font-size:.86rem;margin-top:16px;
+  }
+
+  footer{
+    background:var(--deep-green-2);color:#e7e2d3;padding:44px 24px 26px;
+  }
+  .footer-inner{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  footer .logo{color:#fdf9ef;}
+  footer .fnote{font-size:.8rem;color:#b9b39f;margin-top:6px;}
+  .foot-links{display:flex;gap:20px;font-size:.85rem;}
+  .copyright{text-align:center;font-size:.78rem;color:#7d8a7f;margin-top:30px;border-top:1px solid rgba(255,255,255,.08);padding-top:20px;}
+
+  @media (max-width: 860px){
+    .hero{grid-template-columns:1fr;padding-top:32px;}
+    .services-grid, .how-grid, .card-grid, .reason-grid{grid-template-columns:1fr;}
+    .match-panel{grid-template-columns:1fr;padding:26px;}
+    .match-results{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:24px;}
+    .register-wrap{grid-template-columns:1fr;}
+    nav ul{
+      display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);
+      flex-direction:column;gap:0;border-bottom:1px solid var(--line);
+    }
+    nav ul.open{display:flex;}
+    nav li{border-top:1px solid var(--line);}
+    nav a{display:block;padding:14px 24px;}
+    .nav-toggle{display:block;}
+    .hero h1{font-size:1.6rem;}
+    .how-tabs{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#top"><span class="mark"></span>茶室日和</a>
+    <button class="nav-toggle" id="navToggle">☰</button>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="#why">なぜ茶室</a></li>
+        <li><a href="#services">サービス内容</a></li>
+        <li><a href="#how">つかいかた</a></li>
+        <li><a href="#directory">体験会をさがす</a></li>
+        <li><a href="#match">相性診断</a></li>
+        <li><a href="#register">体験会をひらく</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">盛岡市 公民館 × 体験会マッチング</span>
+    <h1>公民館の一室を、<br>ちいさな茶室に。<br><em>ひらく人</em>と<em>体験したい人</em>を、つなぐ。</h1>
+    <p class="lead">
+      「茶室日和」は、盛岡市内の公民館を舞台に、自分の趣味を体験会として紹介したい人と、
+      新しい学びを得たい人をつなぐマッチングサービスです。スペースや道具の手配から、PR、
+      当日の体験会設計まで、開催に必要なことをサポートします。
+    </p>
+    <div class="cta-row">
+      <a href="#directory" class="btn btn-primary">体験会をさがす</a>
+      <a href="#register" class="btn btn-outline">体験会をひらく</a>
+    </div>
+  </div>
+  <div>
+    <div class="hero-visual">
+      <div class="circle">一期一会<br><span style="font-size:.72rem;opacity:.85;">ひとつの体験会から、はじまる学び</span></div>
+    </div>
+    <p class="hero-loc">📍 中央公民館和室・キオクシアアイーナ茶室・西部公民館茶室・河南公民館茶室・もりおか町屋物語館 で開催</p>
+  </div>
+</section>
+
+<!-- WHY A TEA ROOM -->
+<section id="why" class="directory">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="tag">WHY 茶室</span>
+      <h2>なぜ、茶室・和室でひらくのか</h2>
+      <p>いつもの会議室ではなく、あえて茶室や和室を使う理由があります。</p>
+    </div>
+    <div class="reason-grid">
+      <div class="how-card">
+        <div class="num">1</div>
+        <h3>少人数だから、深く語り合える</h3>
+        <p>茶室のような小さな空間は少人数制に向いていて、参加者との距離が近く、質問や会話が自然に生まれます。</p>
+      </div>
+      <div class="how-card">
+        <div class="num">2</div>
+        <h3>和の空間が、特別な体験に変える</h3>
+        <p>畳や障子に囲まれた非日常の空間は、いつもの趣味や知識を「特別な体験」として印象づけてくれます。</p>
+      </div>
+      <div class="how-card">
+        <div class="num">3</div>
+        <h3>身近な施設だから、気軽に開催できる</h3>
+        <p>公民館や町屋物語館など、盛岡市内で身近に使える茶室・和室を活用するので、ひらく側も参加する側も気軽に、低コストではじめられます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="tag">SERVICES</span>
+      <h2>ふたつの入口を用意しています</h2>
+      <p>体験会をひらきたい人にも、体験してみたい人にも、それぞれ必要なサポートを。</p>
+    </div>
+    <div class="services-grid">
+      <div class="audience-card host">
+        <h3>🫖 体験会をひらきたい人へ</h3>
+        <p class="sub">はじめての方でも安心して開催できるよう、3つのサポートを提供します。</p>
+        <div class="service-item">
+          <div class="service-num">1</div>
+          <div>
+            <h4>スペース・道具の手配</h4>
+            <p>公民館の部屋の予約や、体験に必要な道具・備品の準備をお手伝いします。</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">2</div>
+          <div>
+            <h4>体験会のPR</h4>
+            <p>サイト上での掲載に加え、告知文の作成やSNS向けの案内づくりをサポートします。</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">3</div>
+          <div>
+            <h4>当日の体験会設計・資料作成補助</h4>
+            <p>タイムスケジュールの組み立てや、配布資料・説明スライドの作成をお手伝いします。</p>
+          </div>
+        </div>
+      </div>
+      <div class="audience-card learner">
+        <h3>🌿 体験したい人へ</h3>
+        <p class="sub">興味に合わせて、ぴったりの体験会を見つけられます。</p>
+        <div class="service-item">
+          <div class="service-num">1</div>
+          <div>
+            <h4>興味に応じたマッチング</h4>
+            <p>気になるテーマを選ぶだけで、相性のよい体験会を自動でリストアップします。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="directory">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="tag">HOW IT WORKS</span>
+      <h2>つかいかたはシンプルです</h2>
+      <p>「ひらく人」「体験する人」、それぞれの流れをご覧いただけます。</p>
+    </div>
+    <div class="how-tabs">
+      <button class="how-tab active" data-target="howHost">体験会をひらく人</button>
+      <button class="how-tab" data-target="howLearner">体験したい人</button>
+    </div>
+    <div class="how-grid active" id="howHost">
+      <div class="how-card">
+        <div class="num">1</div>
+        <h3>体験会を登録する</h3>
+        <p>テーマ、希望の公民館、日時、お迎えできる人数を登録します。必要なサポートも合わせて選べます。</p>
+      </div>
+      <div class="how-card">
+        <div class="num">2</div>
+        <h3>準備をサポート</h3>
+        <p>スペース・道具の手配やPR、当日の進行設計・資料作成を、必要な分だけお手伝いします。</p>
+      </div>
+      <div class="how-card">
+        <div class="num">3</div>
+        <h3>公民館でひらく</h3>
+        <p>参加者と顔を合わせ、実際の体験会をひらきます。趣味を語り合う時間がはじまります。</p>
+      </div>
+    </div>
+    <div class="how-grid" id="howLearner">
+      <div class="how-card">
+        <div class="num">1</div>
+        <h3>興味を選ぶ</h3>
+        <p>茶道・郷土芸能・手芸など、気になるテーマをチェックするだけ。</p>
+      </div>
+      <div class="how-card">
+        <div class="num">2</div>
+        <h3>相性でマッチング</h3>
+        <p>興味に合った体験会が、相性スコアの高い順に表示されます。</p>
+      </div>
+      <div class="how-card">
+        <div class="num">3</div>
+        <h3>公民館で体験する</h3>
+        <p>気になる体験会が見つかったら申し込み、実際に足を運んで新しい学びと出会います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTORY -->
+<section id="directory">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="tag">DIRECTORY</span>
+      <h2>体験会をさがす</h2>
+      <p>盛岡市内の公民館で開催される体験会を、キーワードやテーマでさがせます。</p>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="施設名・テーマ・キーワードで検索">
+      <button class="chip active" data-tag="all">すべて</button>
+      <button class="chip" data-tag="将棋">将棋</button>
+      <button class="chip" data-tag="工芸">工芸</button>
+      <button class="chip" data-tag="映画">映画</button>
+      <button class="chip" data-tag="茶道">茶道</button>
+      <button class="chip" data-tag="書道">書道</button>
+      <button class="chip" data-tag="AI・テクノロジー">AI・テクノロジー</button>
+    </div>
+
+    <div class="card-grid" id="cardGrid"></div>
+    <p class="empty-msg" id="emptyMsg">条件に合う体験会が見つかりませんでした。</p>
+  </div>
+</section>
+
+<!-- MATCH DEMO -->
+<section id="match">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="tag">MATCHING DEMO</span>
+      <h2>相性診断（簡易デモ）</h2>
+      <p>興味のあるテーマを選ぶと、相性のよい体験会をスコア順に表示します。</p>
+    </div>
+    <div class="match-panel">
+      <div class="match-form">
+        <h3>あなたの興味は？</h3>
+        <p class="hint">当てはまるものを選んでください（複数選択可）</p>
+        <div class="interest-grid" id="interestGrid">
+          <label class="interest-item"><input type="checkbox" value="将棋">将棋</label>
+          <label class="interest-item"><input type="checkbox" value="工芸">工芸</label>
+          <label class="interest-item"><input type="checkbox" value="映画">映画</label>
+          <label class="interest-item"><input type="checkbox" value="茶道">茶道</label>
+          <label class="interest-item"><input type="checkbox" value="書道">書道</label>
+          <label class="interest-item"><input type="checkbox" value="AI・テクノロジー">AI・テクノロジー</label>
+        </div>
+        <button class="btn btn-vermillion" id="matchBtn">相性の良い体験会をさがす</button>
+      </div>
+      <div class="match-results">
+        <h3>診断結果</h3>
+        <div id="matchResultList">
+          <p class="placeholder-msg">興味を選んで「相性の良い体験会をさがす」を押すと、ここに結果が表示されます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="directory">
+  <div class="section-inner register-wrap">
+    <div class="register-copy">
+      <span class="tag">HOST</span>
+      <h2>あなたの体験会をひらきませんか</h2>
+      <p>茶道、書道、郷土芸能、手芸、料理——あなたが語りたい趣味を、盛岡市内の公民館を使って体験会にしませんか。準備は私たちがサポートします。</p>
+      <ul>
+        <li>登録は無料。公開する情報は自由に編集できます</li>
+        <li>希望の公民館・日時・お迎え人数を自由に設定</li>
+        <li>スペース手配、PR、当日の設計・資料作成を必要な分だけサポート</li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <form id="registerForm">
+        <div class="form-row">
+          <label>体験会のテーマ・タイトル</label>
+          <input type="text" placeholder="例：はじめての茶道体験" required>
+        </div>
+        <div class="form-row">
+          <label>希望する会場</label>
+          <select>
+            <option>中央公民館 和室</option>
+            <option>キオクシアアイーナ 茶室</option>
+            <option>西部公民館 茶室</option>
+            <option>河南公民館 茶室</option>
+            <option>もりおか町屋物語館</option>
+            <option>まだ決めていない（相談したい）</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>テーマ分類</label>
+          <select>
+            <option>将棋</option>
+            <option>工芸</option>
+            <option>映画</option>
+            <option>茶道</option>
+            <option>書道</option>
+            <option>AI・テクノロジー</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>希望するサポート（複数選択可）</label>
+          <div class="support-checks">
+            <label><input type="checkbox">スペース・道具の手配<span class="s-desc">公民館の部屋予約や必要な道具の準備</span></label>
+            <label><input type="checkbox">体験会のPR<span class="s-desc">サイト掲載・告知文やSNS案内の作成</span></label>
+            <label><input type="checkbox">当日の体験会設計・資料作成補助<span class="s-desc">進行スケジュールや配布資料の作成</span></label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>紹介文</label>
+          <textarea placeholder="体験会で紹介したい趣味について自由にお書きください"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">この内容で登録する（デモ）</button>
+        <div class="toast" id="registerToast">ご登録ありがとうございます。デモのため実際には送信されていません。</div>
+        <p class="form-note">※ 本サイトはデモ版です。送信された内容は保存されません。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="#top"><span class="mark"></span>茶室日和</a>
+      <p class="fnote">盛岡市内の公民館で、体験会をひらきたい人と体験したい人をつなぐマッチングサイト</p>
+    </div>
+    <div class="foot-links">
+      <a href="#services">サービス内容</a>
+      <a href="#directory">体験会をさがす</a>
+      <a href="#register">体験会をひらく</a>
+    </div>
+  </div>
+  <p class="copyright">© 2026 茶室日和（デモサイト）</p>
+</footer>
+
+<script>
+  // ---- sample data: 盛岡市内の会場で開催する体験会 ----
+  const rooms = [
+    {name:"ゆる将棋体験", loc:"中央公民館 和室", tags:["将棋"], desc:"勝ち負けにこだわらず、将棋の楽しさをゆるく味わう体験会。初心者同士でも安心して指せます。", cap:"2〜8名", color:"#3a3a55", icon:"♟️"},
+    {name:"南部点刻（石材アート）", loc:"もりおか町屋物語館", tags:["工芸"], desc:"岩手に伝わる点刻技法で、石に模様を刻む工芸体験。世界にひとつの作品ができあがります。", cap:"2〜6名", color:"#5a3a2e", icon:"🪨"},
+    {name:"盛岡の映画", loc:"河南公民館 茶室", tags:["映画"], desc:"盛岡ゆかりの映画や名シーンを鑑賞しながら、まち歩きの視点でみんなで語り合う会。", cap:"4〜10名", color:"#3a4a2f", icon:"🎬"},
+    {name:"茶道体験", loc:"キオクシアアイーナ 茶室", tags:["茶道"], desc:"複合施設内の茶室で気軽に楽しめる、一服の点て方と作法の入門体験です。", cap:"3〜6名", color:"#25423a", icon:"🍵"},
+    {name:"書道体験", loc:"西部公民館 茶室", tags:["書道"], desc:"筆と墨に触れながら、好きな言葉や季節の一文字をしたためるひととき。", cap:"3〜6名", color:"#3d3226", icon:"🖌️"},
+    {name:"AI体験（Claude Code）", loc:"中央公民館 和室", tags:["AI・テクノロジー"], desc:"Claude Codeを使って、簡単なプログラミングやAI活用を体験するワークショップ。", cap:"2〜6名", color:"#2f4d43", icon:"🤖"}
+  ];
+
+  const grid = document.getElementById('cardGrid');
+  const emptyMsg = document.getElementById('emptyMsg');
+  let activeTag = 'all';
+  let searchTerm = '';
+
+  function renderCards(){
+    const filtered = rooms.filter(r=>{
+      const tagMatch = activeTag === 'all' || r.tags.includes(activeTag);
+      const term = searchTerm.trim().toLowerCase();
+      const searchMatch = !term ||
+        r.name.toLowerCase().includes(term) ||
+        r.loc.toLowerCase().includes(term) ||
+        r.tags.some(t=>t.toLowerCase().includes(term)) ||
+        r.desc.toLowerCase().includes(term);
+      return tagMatch && searchMatch;
+    });
+
+    grid.innerHTML = filtered.map(r=>`
+      <div class="room-card">
+        <div class="thumb" style="background:${r.color}">${r.icon}</div>
+        <div class="body">
+          <h3>${r.name}</h3>
+          <div class="loc">📍 ${r.loc}（盛岡市）</div>
+          <div class="tag-list">${r.tags.map(t=>`<span class="tag-pill">${t}</span>`).join('')}</div>
+          <div class="desc">${r.desc}</div>
+          <div class="foot">
+            <span class="cap">お迎え：${r.cap}</span>
+            <span class="small-link">詳しく見る ＞</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    emptyMsg.style.display = filtered.length === 0 ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      activeTag = chip.dataset.tag;
+      renderCards();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input', e=>{
+    searchTerm = e.target.value;
+    renderCards();
+  });
+
+  renderCards();
+
+  // ---- how-it-works tabs ----
+  document.querySelectorAll('.how-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.how-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.how-grid').forEach(g=>g.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  // ---- matching demo ----
+  document.getElementById('matchBtn').addEventListener('click', ()=>{
+    const checked = Array.from(document.querySelectorAll('#interestGrid input:checked')).map(i=>i.value);
+    const resultBox = document.getElementById('matchResultList');
+
+    if(checked.length === 0){
+      resultBox.innerHTML = '<p class="placeholder-msg">まずは興味のあるテーマを1つ以上選んでください。</p>';
+      return;
+    }
+
+    const scored = rooms.map(r=>{
+      const shared = r.tags.filter(t=>checked.includes(t)).length;
+      const score = Math.round((shared / checked.length) * 100);
+      return {...r, shared, score};
+    })
+    .filter(r=>r.shared > 0)
+    .sort((a,b)=> b.score - a.score || b.shared - a.shared)
+    .slice(0,4);
+
+    if(scored.length === 0){
+      resultBox.innerHTML = '<p class="placeholder-msg">条件に合う体験会が見つかりませんでした。他のテーマも試してみてください。</p>';
+      return;
+    }
+
+    resultBox.innerHTML = scored.map(r=>`
+      <div class="match-result-item">
+        <div class="match-avatar" style="background:${r.color}">${r.icon}</div>
+        <div class="match-info">
+          <h4>${r.name}（${r.loc}）</h4>
+          <div class="score">相性度 ${r.score}% ・ 一致テーマ：${r.tags.filter(t=>checked.includes(t)).join('、')}</div>
+        </div>
+      </div>
+    `).join('');
+  });
+
+  // ---- register form (demo) ----
+  document.getElementById('registerForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const toast = document.getElementById('registerToast');
+    toast.style.display = 'block';
+    setTimeout(()=>{ toast.style.display = 'none'; }, 4000);
+    e.target.reset();
+  });
+
+  // ---- mobile nav ----
+  document.getElementById('navToggle').addEventListener('click', ()=>{
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+  document.querySelectorAll('#navMenu a').forEach(a=>{
+    a.addEventListener('click', ()=> document.getElementById('navMenu').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
